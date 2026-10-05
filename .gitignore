@@ -16,7 +16,8 @@ opencode.json
 # Common ignores
 node_modules
 .next/
+dist/
 server-dist/
-.hydradb/
+*.tsbuildinfo
 .codespaces/
 .DS_Store

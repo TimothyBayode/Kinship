@@ -3,11 +3,8 @@ export type Memory = { id: string; title: string; year: string; uploadedAt: stri
 export type Event = { id: string; title: string; date: string; meta: string; category: 'Birthday' | 'Gathering' | 'Anniversary'; month: string; day: string; location: string; attendees: number; image?: string }
 export type FamilyFile = { id: string; name: string; type: 'PDF' | 'Audio' | 'Spreadsheet' | 'Document'; size: string; updated: string; author: string }
 export type Activity = { id: string; type: string; title: string; author: string; time: string; images: string[] }
-export type Message = { id: string; role: 'user' | 'assistant'; content: string; source?: string }
-export type Conversation = { id: string; title: string; messages: Message[] }
 export type User = { name: string; email: string; avatar: string }
 export type Family = { name: string; members: Member[] }
-export type UploadStage = 'idle' | 'uploading' | 'processing' | 'transcribing' | 'extracting' | 'complete'
 
 export const imageRefs = {
   landing: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/landing-page-6UKnx3GovyMtBe2KFpV7dCCL8MH93u.jpg',
@@ -50,7 +47,3 @@ export const familyFiles: FamilyFile[] = [
 ]
 export const activities: Activity[] = [{ id: 'a1', type: 'Memory', title: 'added 103 photos on April 3, 2025 to memories', author: 'Samantha Michael', time: 'April 2025', images: [memories[0].image, memories[1].image] }, { id: 'a2', type: 'Event', title: 'created a new family event', author: 'Lisa Jane', time: 'Jun 23', images: [memories[2].image] }]
 export const family: Family = { name: "John Michael’s Family", members }
-export const conversations: Conversation[] = [{ id: 'c1', title: 'Family recipes', messages: [{ id: 'q1', role: 'user', content: 'What recipes have we saved from grandma?' }, { id: 'a1', role: 'assistant', content: 'I found three recipes connected to Grandma Joseph: her Sunday tomato sauce, lemon cake, and the handwritten holiday stuffing recipe.', source: 'Memories · 3 sources' }] }]
-
-export const stageLabels: Record<UploadStage, string> = { idle: 'Choose files', uploading: 'Uploading', processing: 'Processing', transcribing: 'Transcribing', extracting: 'Extracting details', complete: 'Complete' }
-export function initials(name: string) { return name.split(' ').map(part => part[0]).join('').slice(0, 2) }

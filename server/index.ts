@@ -1,11 +1,9 @@
 import { buildApp } from "./app.js";
 import { loadConfig } from "./config.js";
-import { createRepository } from "./repository.js";
 
 async function main() {
   const config = loadConfig();
-  const repository = createRepository(config);
-  const app = await buildApp(config, repository);
+  const app = await buildApp(config);
 
   try {
     await app.listen({ host: config.API_HOST, port: config.API_PORT });

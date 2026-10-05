@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 import { Avatar, Logo } from "@/components/kinship-ui";
-import { authApi, notificationApi, setAccessToken, type ApiNotification, type ApiUser } from "@/lib/api";
+import { authApi, notificationApi, type ApiNotification, type ApiUser } from "@/lib/api";
 import { supabase } from "@/lib/supabase";
 
 const nav = [
@@ -44,7 +44,6 @@ export function AppShell() {
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (!session) return navigate(`/auth?next=${encodeURIComponent(`${pathname}${window.location.search}`)}`, { replace: true });
-      setAccessToken(session.access_token);
       try {
         const synced = (await authApi.sync()).user;
         setUser(synced);
@@ -55,7 +54,9 @@ export function AppShell() {
         setCheckingSession(false);
       }
     });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => setAccessToken(session?.access_token ?? null));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session) navigate("/auth", { replace: true });
+    });
     return () => subscription.unsubscribe();
   }, [navigate, pathname]);
 
@@ -101,7 +102,6 @@ export function AppShell() {
   const logout = async () => {
     try {
       await supabase.auth.signOut();
-      setAccessToken(null);
     } finally {
       navigate("/auth", { replace: true });
     }

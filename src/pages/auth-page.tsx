@@ -3,8 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 
 import { Button, Logo } from "@/components/kinship-ui";
-import { authApi, setAccessToken } from "@/lib/api";
-import { supabase } from "@/lib/supabase";
+import { authApi } from "@/lib/api";
 import { imageRefs } from "@/lib/types";
 
 const inputClass =
@@ -67,15 +66,15 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
     try {
       setError("");
       setSubmitting(true);
-      const result = signup
-        ? await supabase.auth.signUp({ email, password, options: { data: { full_name: name } } })
-        : await supabase.auth.signInWithPassword({ email, password });
-      if (result.error) throw result.error;
-      if (!result.data.session) {
-        setNotice("Check your email to confirm your account, then sign in.");
-        return;
+      if (signup) {
+        const result = await authApi.signUp(name, email, password);
+        if (result.pendingConfirmation) {
+          setNotice("Check your email to confirm your account, then sign in.");
+          return;
+        }
+      } else {
+        await authApi.signIn(email, password);
       }
-      setAccessToken(result.data.session.access_token);
       await authApi.sync();
       navigate(searchParams.get("next") || "/activity");
     } catch (exception) {

@@ -1,7 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import type { AppConfig } from "../config.js";
-
-export type RetrievedContext = { title: string; content: string; sourceId: string; sourceType: "memory" | "event" | "file" | "person"; sourceUrl: string; detail: string; score: number };
+import type { RetrievedEvidence as RetrievedContext } from "./retrieval.js";
 
 export class AiService {
   private readonly client: GoogleGenAI | null;
