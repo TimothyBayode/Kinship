@@ -29,6 +29,21 @@ See `architecture.md` for flows and trust boundaries.
 Some screens still mix persisted records with demonstration content
 (activity feed static; events/files append demo records to live rows).
 
+## A Typical Kinship Journey
+
+Kinship is designed to help families preserve their shared history and stay connected through a private digital space.
+
+A typical journey looks like this:
+
+1. **Create an account:** Sign up using your email and complete your profile.
+2. **Create a family space:** Establish a private space for your family and become its owner.
+3. **Bring your family together:** Invite relatives using shareable invitation codes or email invitations.
+4. **Preserve family memories:** Create memory albums, document family events, and archive important files.
+5. **Explore family history:** Use Ask Kinship to ask questions about information preserved within your family space.
+6. **Stay connected:** Receive notifications and access shared family information across desktop and mobile devices.
+
+Kinship is built around the idea that family memories deserve a private, organized, and accessible home.
+
 ## How data flows
 
 1. Browser authenticates with Supabase Auth, queries `public.*` tables with its JWT (RLS enforces family membership).
